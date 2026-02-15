@@ -1,0 +1,26 @@
+# Default configuration for the Cohere Tool Use Agentic Chat workflow.
+
+model: "command-a-03-2025"
+
+# Sampling temperature (0.0 = deterministic, 1.0 = maximum randomness)
+temperature: 0.3
+
+# Maximum number of agentic loop iterations before halting.
+# Prevents infinite tool-call loops.
+max_iterations: 10
+
+# When true, forces tool call arguments to exactly match the JSON Schema.
+strict_tools: false
+
+# System prompt prepended to every conversation.
+system_message: >
+  You are a helpful assistant with access to external tools.
+  When a user's question can be answered more accurately by using a tool,
+  call the appropriate tool. Otherwise, respond directly.
+
+# Which built-in example tools to enable.
+# Available: calculator, get_weather, web_search
+enabled_tools:
+  - calculator
+  - get_weather
+  - web_search
